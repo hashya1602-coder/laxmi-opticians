@@ -11,7 +11,7 @@
 <meta property="og:image" content="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"./assets/js/three.module.min.js"}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Optician","name":"Laxmi Opticians","foundingDate":"1950","slogan":"Look Good See Better",
@@ -43,10 +43,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:22px 44px;transition:.4s}
 .nav.solid{background:rgba(6,22,15,.72);backdrop-filter:blur(14px);padding:14px 44px;border-bottom:1px solid var(--line)}
-.wordmark{display:flex;align-items:center;gap:12px}
-.wordmark img{width:54px;height:54px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
-.wordmark b{font-family:var(--serif);font-size:24px;letter-spacing:.12em;font-weight:700;color:var(--cream);white-space:nowrap;line-height:1.05}
-.wordmark small{display:block;font-size:10px;letter-spacing:.3em;color:var(--gold);margin-top:3px;text-transform:uppercase}
+.wordmark{display:flex;align-items:center;gap:14px}
+.wordmark img{width:74px;height:74px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.wordmark b{font-family:var(--serif);font-size:30px;letter-spacing:.1em;font-weight:700;color:var(--cream);white-space:nowrap;line-height:1.05}
+.wordmark small{display:block;font-size:11px;letter-spacing:.3em;color:var(--gold);margin-top:3px;text-transform:uppercase}
 .nav-r{display:flex;gap:12px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:1px solid var(--gold);transition:.25s;cursor:pointer;background:transparent}
 .pill:hover{background:var(--gold);color:var(--bg)}
@@ -113,32 +113,7 @@ body.ready .hero-lede{opacity:1;transform:none;transition-delay:1.3s}
 body.ready .hero-ctas{opacity:1;transform:none;transition-delay:1.5s}
 body.ready .focus .blurry{opacity:.42}
 .scroll-hint{left:50%;transform:translateX(-50%)}
-/* opener: a sealed glasses case, tap to open */
-.opener{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;cursor:pointer;
-  background:radial-gradient(700px 520px at 50% 42%,#164331,#0a2419 55%,#04100b);transition:opacity 1.1s ease,visibility 1.1s}
-.opener::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px);pointer-events:none}
-.op-script{font-family:'Pinyon Script',cursive;font-size:clamp(46px,7vw,82px);color:var(--gold-2);line-height:1.1;text-shadow:0 2px 24px rgba(207,167,90,.25);opacity:0;animation:opIn 1.2s .2s forwards}
-.op-sub{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.4vw,19px);color:#d9cfb7;margin-top:6px;opacity:0;animation:opIn 1.2s .5s forwards}
-.case{position:relative;display:block;width:min(380px,78vw);aspect-ratio:380/150;margin:44px auto 26px;background:none;border:0;cursor:pointer;perspective:900px;opacity:0;animation:opIn 1.2s .8s forwards}
-.case .inside{position:absolute;inset:6% 4%;border-radius:999px;background:radial-gradient(ellipse at 50% 40%,#1d5a40,#0b2a1d 70%);box-shadow:inset 0 6px 18px rgba(0,0,0,.6)}
-.case .base,.case .lid{position:absolute;left:0;right:0;height:50%;background:linear-gradient(180deg,#f6ecd6,#e4d4b2);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.case .base{bottom:0;border-radius:0 0 999px 999px / 0 0 140% 140%;background:linear-gradient(180deg,#e9dabb,#d6c39c)}
-.case .lid{top:0;border-radius:999px 999px 0 0 / 140% 140% 0 0;transform-origin:50% 0;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
-.case .lid::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:1px;background:rgba(120,90,40,.35)}
-.case .stitch{position:absolute;inset:7% 5%;border-radius:999px;border:1px dashed rgba(150,115,55,.35);pointer-events:none;transition:opacity .4s}
-.case .seal{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .7s}
-.case:hover .seal{transform:translate(-50%,-50%) scale(1.05)}
-.op-tap{font-family:var(--serif);font-size:13px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;opacity:0;animation:opIn 1s 1.3s forwards,opPulse 2.4s 2.3s infinite}
-@keyframes opIn{to{opacity:1}}@keyframes opPulse{50%{opacity:.45}}
-.opener.open .seal{transform:translate(-50%,-160%) scale(.7) rotate(-14deg);opacity:0}
-.opener.open .lid{transform:rotateX(-150deg)}
-.opener.open .stitch{opacity:0}
-.opener.open .op-tap{animation:none;opacity:0;transition:opacity .3s}
-body.ready .opener{opacity:0;visibility:hidden}
-.dust{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
-.dust i{position:absolute;top:-4vh;width:var(--w);height:calc(var(--w)*2.2);border-radius:50%;background:linear-gradient(160deg,#f3d99a,#b8893a);opacity:.85;animation:fall var(--d) linear var(--dl) forwards}
-@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}}
-@media(prefers-reduced-motion:reduce){.dust{display:none}}
+
 
 /* 02 since 1950 */
 .big-year{font-family:var(--serif);font-size:clamp(130px,26vw,420px);line-height:.8;font-weight:600;
@@ -161,7 +136,9 @@ body.ready .opener{opacity:0;visibility:hidden}
 .firsts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:54px;max-width:1080px}
 .first{position:relative;border:1px solid var(--line);border-radius:22px;padding:30px 26px 28px;background:linear-gradient(160deg,rgba(19,61,43,.6),rgba(6,22,15,.6));backdrop-filter:blur(6px);overflow:hidden}
 .first .fn{position:absolute;right:18px;top:10px;font-family:var(--serif);font-size:64px;color:rgba(207,167,90,.12);font-weight:600;line-height:1}
-.first svg{width:54px;height:54px;color:var(--gold)}
+.first .pic{margin:-30px -26px 4px;height:170px;border-bottom:1px solid var(--line);overflow:hidden}
+.first .pic svg{width:100%;height:100%;display:block}
+.first .fn{z-index:2}
 .first b{display:block;font-family:var(--serif);font-size:27px;font-weight:600;margin:14px 0 6px;line-height:1.1}
 .first p{color:#c4d0c7;font-size:15px}
 /* 04 eye care — eye chart */
@@ -199,26 +176,6 @@ body.ready .opener{opacity:0;visibility:hidden}
 .marq span{font-family:var(--serif);font-size:34px;font-style:italic;color:var(--gold-2);white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* face-shape finder */
-.face{margin-top:46px;border:1px solid var(--line);border-radius:26px;padding:32px;background:linear-gradient(160deg,rgba(19,61,43,.55),rgba(6,22,15,.7));backdrop-filter:blur(8px);max-width:1080px}
-.face-head h3{font-family:var(--serif);font-size:clamp(30px,3.2vw,44px);font-weight:600;line-height:1.05}
-.face-head h3 em{color:var(--gold)}
-.face-head p{color:#c4d0c7;max-width:620px;margin-top:8px}
-.face-shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:26px 0 22px}
-.face-shapes button{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:14px 6px 12px;cursor:pointer;color:#c4d0c7;transition:.25s;min-height:44px}
-.face-shapes button svg{width:44px;height:54px;display:block;margin:0 auto 6px;color:var(--dim)}
-.face-shapes button.on{border-color:var(--gold);background:rgba(207,167,90,.12);color:var(--cream)}
-.face-shapes button.on svg{color:var(--gold)}
-.face-shapes button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
-.face-out{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
-.face-out .frames{display:flex;gap:14px;flex-wrap:wrap}
-.face-out .fr{flex:1;min-width:120px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:14px 10px;background:rgba(0,0,0,.15)}
-.face-out .fr svg{width:100%;max-width:140px;height:54px;color:var(--gold-2)}
-.face-out .fr b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;margin-top:4px}
-.face-out .why b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold-2);display:block;margin-bottom:6px}
-.face-out .why p{color:#c4d0c7;font-size:15px}
-.face-out .why small{display:block;color:var(--dim);margin-top:8px;font-size:13px}
-.face-out .why .pill{margin-top:16px}
 /* live products */
 .live{margin-top:56px}
 .live-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -300,8 +257,23 @@ body.ready .opener{opacity:0;visibility:hidden}
 .vrow h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
 .vrow p{font-size:19px;font-family:var(--serif)}
 .vrow a:hover{color:var(--gold)}
-.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:440px;filter:grayscale(.6) contrast(1.05)}
-.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block}
+.map{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:460px;background:#0a1f16}
+#lmap{position:absolute;inset:0;background:#0a1f16}
+#lmap .leaflet-tile-pane{filter:sepia(.35) hue-rotate(95deg) saturate(.9) brightness(1.05) contrast(1.05)}
+.map-btn{position:absolute;right:14px;top:14px;z-index:500;display:flex;align-items:center;gap:8px;background:rgba(6,22,15,.88);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--cream);padding:11px 16px;border-radius:999px;font-size:14px;font-weight:500}
+.map-btn svg{color:var(--gold)}
+.map-btn:hover{border-color:var(--gold)}
+.map-fallback{position:absolute;inset:0;display:none}
+.map.nomap .map-fallback{display:block}.map.nomap #lmap,.map.nomap .map-btn{display:none}
+.mf-link{position:absolute!important;inset:0;border:0!important;border-radius:0!important}
+.lx-pin{display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);width:max-content}
+.lx-pin img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 3px #cfa75a,0 10px 24px rgba(0,0,0,.55)}
+.lx-pin i{width:2px;height:16px;background:#cfa75a}
+.lx-pin b{margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:20px;color:#f2ead9;background:rgba(6,22,15,.88);border:1px solid rgba(207,167,90,.4);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.leaflet-control-attribution{background:rgba(6,22,15,.75)!important;color:#8fa497!important;font-size:10px!important}
+.leaflet-control-attribution a{color:#cfa75a!important}
+.leaflet-bar a{background:rgba(6,22,15,.9)!important;color:#f2ead9!important;border-color:rgba(207,167,90,.25)!important}
+
 
 footer{padding:60px 8vw 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:13px;color:var(--dim)}
 footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(--gold)}
@@ -357,6 +329,7 @@ footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(
 .exploded .chip3d{opacity:1}
 
 @media(max-width:900px){
+  .map{min-height:380px}
   #intro{padding-top:100px}
   .hero-num{font-size:12px;letter-spacing:.14em}.hero-num::before,.hero-num::after{display:none}
   .scroll-hint{left:50%!important}
@@ -365,14 +338,13 @@ footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(
   .rail{display:none}
   .nav{padding:16px 20px}.nav.solid{padding:12px 20px}
   .nav-r .pill:not(.solid){display:none}.nav-r .pill{padding:10px 16px;font-size:11px;white-space:nowrap}.wordmark small{letter-spacing:.2em}
-  .wordmark img{width:40px;height:40px}.wordmark b{font-size:15px;letter-spacing:.05em}.wordmark small{font-size:8.5px;letter-spacing:.18em}.wordmark{gap:9px}
+  .wordmark img{width:52px;height:52px}.wordmark b{font-size:18px;letter-spacing:.04em}.wordmark small{font-size:9px;letter-spacing:.16em}.wordmark{gap:10px}
   .nav-r .pill.solid .lbl{display:none}.nav-r .pill.solid{padding:11px}
   .ch{padding:120px 22px 80px}
   .split,.lens-ui,.call-grid,.visit-grid{grid-template-columns:1fr}
   .years-row{grid-template-columns:1fr 1fr 1fr;gap:16px}.years-row b{font-size:38px}
   .rv{grid-template-columns:1fr}
   .firsts{grid-template-columns:1fr}
-  .face{padding:22px}.face-shapes{grid-template-columns:repeat(3,minmax(0,1fr))}.face-out{grid-template-columns:1fr}
   .panel{padding:24px}
   .scroll-hint{left:22px}
   .dock-card{width:calc(100vw - 48px)}
@@ -388,18 +360,7 @@ footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(
 
 <div class="grain"></div>
 <div class="progress" id="progress"></div>
-<div class="opener" id="opener" role="dialog" aria-label="Laxmi Opticians, tap to open">
-  <div>
-    <div class="op-script">Laxmi Opticians</div>
-    <div class="op-sub">Green Park, New Delhi · since 1950</div>
-    <button class="case" id="caseBtn" type="button" aria-label="Open">
-      <span class="inside"></span><span class="base"></span><span class="lid"></span><span class="stitch"></span>
-      <img class="seal" src="assets/laxmi-badge.png" alt="">
-    </button>
-    <div class="op-tap">Tap to open</div>
-  </div>
-</div>
-<div class="dust" id="dust" aria-hidden="true"></div>
+
 
 <!-- NAV -->
 <header class="nav" id="nav">
@@ -446,9 +407,9 @@ footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(
   <h2 class="kin">Founded by<br><em>Mr J.L. Pahwa.</em></h2>
   <p class="lede fade">Mr J.L. Pahwa opened Laxmi Opticians in 1950. He went to Japan to train in fitting contact lenses, and the family has kept that habit ever since: bring the newest thing in eye care to Delhi, and fit it properly.</p>
   <div class="firsts">
-    <div class="first fade"><span class="fn">I</span><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="40" cy="44" rx="26" ry="18"/><path d="M14 44q26-22 52 0" opacity=".55"/><circle cx="40" cy="44" r="5" opacity=".5"/></svg><b>Contact lenses</b><p>Among the first to bring contact lenses to India, after Mr Pahwa's specialised training in Japan.</p></div>
-    <div class="first fade d1"><span class="fn">II</span><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 32h28v8q0 14-14 14T8 40zM44 32h28v8q0 14-14 14T44 40z" fill="currentColor" fill-opacity=".22"/><path d="M36 35q4-4 8 0"/><path d="M14 37l8 8M50 37l8 8" opacity=".7"/></svg><b>Mercury-coated sunglasses</b><p>Among the first to bring mirrored, mercury-coated sunglasses to Indian buyers.</p></div>
-    <div class="first fade d2"><span class="fn">III</span><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M40 12v56M22 68h36"/><path d="M28 24l12-8 12 8" opacity=".6"/><circle cx="40" cy="38" r="6"/><path d="M30 60q10-14 20 0"/></svg><b>On the runway</b><p>A Laxmi fashion show at the Shangri-La, with Deepika Padukone as the showstopper.</p></div>
+    <div class="first fade"><span class="fn">I</span><div class="pic"><svg viewBox="0 0 300 150" role="img" aria-label="A contact lens on a fingertip"><defs><radialGradient id="pg1" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#1f5a41"/><stop offset="1" stop-color="#081d14"/></radialGradient><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c6a3"/><stop offset="1" stop-color="#b98663"/></linearGradient><radialGradient id="ln1" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#e8f7ff" stop-opacity=".85"/><stop offset=".55" stop-color="#9fd6f2" stop-opacity=".35"/><stop offset="1" stop-color="#5fb2dc" stop-opacity=".55"/></radialGradient></defs><rect width="300" height="150" fill="url(#pg1)"/><ellipse cx="150" cy="140" rx="95" ry="10" fill="#000" opacity=".3"/><path d="M92 150V102q0-30 58-30t58 30v48z" fill="url(#sk1)"/><path d="M118 86q32-10 64 0" stroke="#f6dcc2" stroke-width="3" fill="none" opacity=".6"/><path d="M96 84Q150 18 204 84Q150 98 96 84z" fill="url(#ln1)" stroke="#bfe7fb" stroke-width="1.6"/><path d="M118 66Q140 40 170 42" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="182" cy="58" r="3" fill="#fff" opacity=".9"/><path d="M98 84Q150 94 202 84" stroke="#6fbde3" stroke-width="2.5" fill="none" opacity=".8"/></svg></div><b>Contact lenses</b><p>Among the first to bring contact lenses to India, after Mr Pahwa's specialised training in Japan.</p></div>
+    <div class="first fade d1"><span class="fn">II</span><div class="pic"><svg viewBox="0 0 300 150" role="img" aria-label="Mirrored mercury-coated aviator sunglasses"><defs><radialGradient id="pg2" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1d5038"/><stop offset="1" stop-color="#071a12"/></radialGradient><linearGradient id="mr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fb0"/><stop offset=".35" stop-color="#3a6fd1"/><stop offset=".65" stop-color="#2bb3b0"/><stop offset="1" stop-color="#e7b552"/></linearGradient><linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset="1" stop-color="#b8873a"/></linearGradient><clipPath id="cl2"><path d="M54 52h76q6 0 5 9-5 40-37 46-33 4-44-40-2-15 0-15zM170 52h76q2 0 0 15-11 44-44 40-32-6-37-46-1-9 5-9z"/></clipPath></defs><rect width="300" height="150" fill="url(#pg2)"/><g clip-path="url(#cl2)"><rect x="40" y="40" width="220" height="80" fill="url(#mr2)"/><path d="M40 112L120 40h22L62 112zM160 112L240 40h14L174 112z" fill="#fff" opacity=".35"/></g><path d="M54 52h76q6 0 5 9-5 40-37 46-33 4-44-40-2-15 0-15zM170 52h76q2 0 0 15-11 44-44 40-32-6-37-46-1-9 5-9z" fill="none" stroke="url(#gd2)" stroke-width="4"/><path d="M135 56q15-8 30 0M140 64h20" stroke="url(#gd2)" stroke-width="3.5" fill="none"/><path d="M54 54L24 46M246 54l30-8" stroke="url(#gd2)" stroke-width="4" stroke-linecap="round"/><ellipse cx="150" cy="134" rx="90" ry="6" fill="#000" opacity=".3"/></svg></div><b>Mercury-coated sunglasses</b><p>Among the first to bring mirrored, mercury-coated sunglasses to Indian buyers.</p></div>
+    <div class="first fade d2"><span class="fn">III</span><div class="pic"><svg viewBox="0 0 300 150" role="img" aria-label="A lit fashion runway with a model walking"><defs><linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04100b"/><stop offset="1" stop-color="#12392a"/></linearGradient><linearGradient id="rw3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4a3c"/><stop offset="1" stop-color="#d9c28f" stop-opacity=".55"/></linearGradient><linearGradient id="sp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs><rect width="300" height="150" fill="url(#bg3)"/><path d="M128 44h44l88 106H40z" fill="url(#rw3)"/><path d="M60 0L136 120H164L240 0z" fill="url(#sp3)" opacity=".6"/><g fill="#f3d99a"><circle cx="122" cy="58" r="1.6"/><circle cx="110" cy="74" r="1.8"/><circle cx="96" cy="92" r="2"/><circle cx="80" cy="112" r="2.2"/><circle cx="62" cy="134" r="2.4"/><circle cx="178" cy="58" r="1.6"/><circle cx="190" cy="74" r="1.8"/><circle cx="204" cy="92" r="2"/><circle cx="220" cy="112" r="2.2"/><circle cx="238" cy="134" r="2.4"/></g><g transform="translate(150 66)"><ellipse cx="0" cy="58" rx="14" ry="3" fill="#000" opacity=".35"/><circle cx="0" cy="-6" r="5.5" fill="#f2ead9"/><path d="M-4 -1h8l3 16 9 40h-32l9-40z" fill="#f2ead9"/><path d="M-3 55l-1 3M3 55l1 3" stroke="#f2ead9" stroke-width="2"/><rect x="-5" y="-8" width="10" height="2.6" rx="1.3" fill="#1b1b1b"/></g><g fill="#fff"><path d="M30 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".8"/><path d="M262 30l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" opacity=".7"/><path d="M250 92l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z" opacity=".6"/></g></svg></div><b>On the runway</b><p>A Laxmi fashion show at the Shangri-La, with Deepika Padukone as the showstopper.</p></div>
   </div>
 </section>
 
@@ -458,7 +419,7 @@ footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(
     <div>
       <div class="num fade">04 · Eye care</div>
       <h2 class="kin">It starts with<br><em>a proper test.</em></h2>
-      <p class="lede fade">Computerised eye testing by <span class="fill">[optometrist name]</span>, with your prescription kept on file so next time is quicker.</p>
+      <p class="lede fade">Computerised eye testing by qualified optometrists, with your prescription kept on file so next time is quicker.</p>
       <div class="svc-list fade d2">
         <div><span>i</span><b>Eye tests</b><p>Full check-up, power and eye health, done without rushing.</p></div>
         <div><span>ii</span><b>Lens advice</b><p>What suits your screen time, driving and work, explained before you pay.</p></div>
@@ -487,11 +448,6 @@ footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(
   <div class="num fade">05 · The collection</div>
   <h2 class="kin">Frames worth<br><em>keeping.</em></h2>
   <p class="lede fade">Cartier, Lindberg, Tom Ford, Maybach and Celine, alongside everyday frames, picked for how they sit on your face. Tap a category to ask what's in store right now.</p>
-  <div class="face fade" id="face">
-    <div class="face-head"><h3>Which frame suits <em>your face?</em></h3><p>Pick the shape closest to yours. Our qualified opticians will confirm it in store, with a mirror and a few frames on.</p></div>
-    <div class="face-shapes" id="faceShapes" role="tablist" aria-label="Face shape"></div>
-    <div class="face-out" id="faceOut" aria-live="polite"></div>
-  </div>
   <div class="live fade" id="live" hidden>
     <div class="live-head"><div><h3>In store now</h3><small id="liveCount"></small></div><div class="chips" id="liveChips"></div></div>
     <div class="pgrid" id="pgrid"></div>
@@ -577,14 +533,18 @@ footer .tag{font-family:var(--serif);font-size:30px;font-style:italic;color:var(
       <div class="vrow"><h4>Address</h4><p>G-52, Green Park Main Market, New Delhi 110016</p></div>
       <div class="vrow"><h4>Phone · WhatsApp</h4><p><a href="tel:+911141754700">011 4175 4700</a> · <a href="https://wa.me/919811055266" target="_blank" rel="noopener">98110 55266</a></p></div>
       <div class="vrow"><h4>Email</h4><p><a href="mailto:office.laxmieyecare@gmail.com">office.laxmieyecare@gmail.com</a></p></div>
-      <div class="vrow"><h4>Hours</h4><p class="fill">[Mon–Sat 10:30 am – 8:30 pm · Sun …]</p></div>
+      <div class="vrow"><h4>Hours</h4><p>Open all 7 days · 10:30 am to 8:30 pm</p></div>
       <div class="intro-row" style="margin-top:20px"><a class="pill solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Laxmi+Opticians+G-52+Green+Park+Main+Market+New+Delhi+110016">Get directions</a></div>
     </div>
-    <a class="map fade d2" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Laxmi+Opticians+G-52+Green+Park+Main+Market+New+Delhi+110016" style="display:grid;place-items:center;text-align:center;filter:none;background:radial-gradient(circle at 50% 45%,rgba(207,167,90,.16),transparent 60%),repeating-linear-gradient(0deg,transparent 0 46px,rgba(207,167,90,.07) 46px 47px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(207,167,90,.07) 46px 47px)">
+    <div class="map fade d2" id="mapWrap">
+      <div id="lmap" aria-label="Map showing Laxmi Opticians at G-52 Green Park Main Market"></div>
+      <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Laxmi+Opticians+G-52+Green+Park+Main+Market+New+Delhi+110016"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Open in Google Maps</a>
+      <div class="map-fallback" id="mapFallback"><a class="mf-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Laxmi+Opticians+G-52+Green+Park+Main+Market+New+Delhi+110016" style="display:grid;place-items:center;text-align:center;filter:none;background:radial-gradient(circle at 50% 45%,rgba(207,167,90,.16),transparent 60%),repeating-linear-gradient(0deg,transparent 0 46px,rgba(207,167,90,.07) 46px 47px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(207,167,90,.07) 46px 47px)">
       <div><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="#cfa75a" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       <div style="font-family:var(--serif);font-size:30px;margin-top:10px">Laxmi Opticians</div>
       <div style="color:var(--dim);font-size:14px;margin:4px 0 18px">G-52 · Green Park Main Market · Delhi 110016</div>
-      <span class="pill">Open in Google Maps →</span></div></a>
+      <span class="pill">Open in Google Maps →</span></div></a></div>
+    </div>
   </div>
 </section>
 </main>
@@ -756,36 +716,23 @@ document.addEventListener('click',function(e){if(!dock.contains(e.target))dock.c
 
 syncWA();
 
-/* ---------- face-shape finder ---------- */
+
+/* ---------- styled map ---------- */
 (function(){
-  var F={
-    square:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="4"><rect x="16" y="12" width="56" height="38" rx="7"/><rect x="88" y="12" width="56" height="38" rx="7"/><path d="M72 24q8-6 16 0M16 20L4 16M144 20l12-4"/></svg>',
-    rect:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="4"><rect x="12" y="18" width="62" height="28" rx="5"/><rect x="86" y="18" width="62" height="28" rx="5"/><path d="M74 26q6-5 12 0M12 24L2 20M148 24l10-4"/></svg>',
-    brow:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 16h62M86 16h62" stroke-width="7"/><path d="M14 18q2 30 28 30t30-30M88 18q2 30 28 30t30-30"/><path d="M74 18q6-5 12 0"/></svg>',
-    round:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="3.2"><circle cx="45" cy="32" r="24"/><circle cx="115" cy="32" r="24"/><path d="M69 28q11-9 22 0M21 26L6 20M139 26l15-6"/></svg>',
-    oval:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="3.2"><ellipse cx="44" cy="32" rx="30" ry="21"/><ellipse cx="116" cy="32" rx="30" ry="21"/><path d="M74 28q6-6 12 0M14 26L4 20M146 26l10-6"/></svg>',
-    aviator:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 14h50q4 0 3 6-3 26-24 30-22 3-29-26-1-10 0-10zM92 14h50q1 0 0 10-7 29-29 26-21-4-24-30-1-6 3-6z" fill="currentColor" fill-opacity=".15"/><path d="M68 16q12-5 24 0M74 22h12"/></svg>',
-    cat:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="4"><path d="M10 14q30-6 60 4 2 22-18 30-28 6-36-22zM150 14q-30-6-60 4-2 22 18 30 28 6 36-22z"/><path d="M70 22q10-6 20 0"/></svg>',
-    rimless:'<svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4"><ellipse cx="44" cy="32" rx="28" ry="20"/><ellipse cx="116" cy="32" rx="28" ry="20"/><path d="M72 28q8-6 16 0M16 26L4 20M144 26l12-6" stroke-dasharray="0"/></svg>'
+  var wrap=document.getElementById('mapWrap');
+  if(window.claude){wrap.classList.add('nomap');return}
+  var LAT=28.5597,LNG=77.2069;
+  var css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
+  var js=document.createElement('script');js.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  js.onerror=function(){wrap.classList.add('nomap')};
+  js.onload=function(){
+    var m=L.map('lmap',{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView([LAT,LNG],15);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
+    L.marker([LAT,LNG],{icon:L.divIcon({className:'',html:'<div class="lx-pin"><img src="assets/laxmi-badge.png" alt=""><i></i><b>Laxmi Opticians</b></div>',iconSize:[0,0]}),keyboard:false}).addTo(m);
+    new IntersectionObserver(function(es){if(es[0].isIntersecting)m.invalidateSize()}).observe(wrap);
   };
-  var NAME={square:'Square',rect:'Rectangle',brow:'Browline',round:'Round',oval:'Oval',aviator:'Aviator',cat:'Cat-eye',rimless:'Rimless'};
-  var FACES=[
-    {k:'round',n:'Round',face:'<ellipse cx="22" cy="28" rx="18" ry="20"/>',fr:['square','rect','brow'],t:'Angular frames add structure',w:'Straight lines and corners balance soft, full cheeks and make the face look a little longer. Frames slightly wider than your cheekbones work best.',a:'Very small round frames, which make the face look rounder.'},
-    {k:'oval',n:'Oval',face:'<ellipse cx="22" cy="28" rx="15" ry="22"/>',fr:['square','aviator','cat'],t:'Most shapes suit you',w:'Balanced proportions take almost any frame. Keep the frame about as wide as the widest part of your face, and play with bold shapes.',a:'Frames much wider than your face.'},
-    {k:'square',n:'Square',face:'<rect x="5" y="8" width="34" height="40" rx="7"/>',fr:['round','oval','rimless'],t:'Curves soften a strong jaw',w:'Round and oval frames soften angles at the jaw and forehead. Thin metal or rimless styles keep it light.',a:'Boxy, heavy square frames that repeat the jawline.'},
-    {k:'heart',n:'Heart',face:'<path d="M4 12q18-10 36 0q0 22-18 38Q4 34 4 12z"/>',fr:['aviator','oval','rimless'],t:'Light on top, wider at the bottom',w:'Aviators and light rimless frames balance a wider forehead and a narrower chin.',a:'Heavy browline or decorated tops.'},
-    {k:'long',n:'Long',face:'<rect x="9" y="3" width="26" height="50" rx="12"/>',fr:['oval','square','aviator'],t:'Taller, bolder frames',w:'Deeper frames with strong temples break up length and add width to the face.',a:'Narrow, shallow frames.'},
-    {k:'diamond',n:'Diamond',face:'<path d="M22 3L39 26 22 53 5 26z"/>',fr:['cat','oval','brow'],t:'Highlight the cheekbones',w:'Cat-eye, oval and browline frames soften wide cheekbones and draw attention to the eyes.',a:'Narrow frames narrower than the cheekbones.'}
-  ];
-  var box=document.getElementById('faceShapes'),out=document.getElementById('faceOut');
-  box.innerHTML=FACES.map(function(f,i){return '<button type="button" role="tab" data-i="'+i+'" aria-selected="'+(i?'false':'true')+'"'+(i?'':' class="on"')+'><svg viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.8">'+f.face+'</svg>'+f.n+'</button>'}).join('');
-  function show(i){var f=FACES.at(i);
-    box.querySelectorAll('button').forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-    var msg=encodeURIComponent('Hi Laxmi Opticians, I think my face shape is '+f.n.toLowerCase()+'. Can you suggest frames for me?');
-    out.innerHTML='<div class="frames">'+f.fr.map(function(k){return '<div class="fr">'+F[k]+'<b>'+NAME[k]+'</b></div>'}).join('')+'</div>'+
-      '<div class="why"><b>'+f.t+'</b><p>'+f.w+'</p><small>Go easy on: '+f.a+'</small><a class="pill solid" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Ask our opticians on WhatsApp</a></div>'}
-  box.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i)});
-  show(0);
+  document.body.appendChild(js);
 })();
 
 /* ---------- live products from the admin page ---------- */
@@ -818,25 +765,7 @@ syncWA();
   }).catch(function(){});
 })();
 document.getElementById('y').textContent=new Date().getFullYear();
-(function(){
-  var op=document.getElementById('opener'),done=false,skip=false;
-  try{skip=!!location.hash&&location.hash!=='#intro'||sessionStorage.getItem('laxmiOpened')==='1'}catch(e){}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)skip=true;
-  function dust(){var d=document.getElementById('dust'),h='';
-    for(var i=0;i<46;i++){var w=(3+Math.random()*5).toFixed(1);
-      h+='<i style="left:'+(Math.random()*100).toFixed(1)+'vw;--w:'+w+'px;--d:'+(5+Math.random()*5).toFixed(1)+'s;--dl:'+(Math.random()*1.6).toFixed(2)+'s;--dx:'+((Math.random()-.5)*30).toFixed(1)+'vw;--r:'+(Math.random()*720-360).toFixed(0)+'deg"></i>'}
-    d.innerHTML=h;setTimeout(function(){d.innerHTML=''},12000)}
-  function go(){document.body.classList.add('ready');window.heroT0=performance.now();document.body.style.overflow=''}
-  function openIt(){if(done)return;done=true;op.classList.add('open');dust();
-    try{sessionStorage.setItem('laxmiOpened','1')}catch(e){}
-    setTimeout(go,1100)}
-  if(skip){op.style.display='none';go();return}
-  document.body.style.overflow='hidden';
-  op.addEventListener('click',openIt);
-  addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')openIt()},{once:true});
-  addEventListener('wheel',openIt,{once:true,passive:true});
-  addEventListener('touchmove',openIt,{once:true,passive:true});
-})();
+setTimeout(function(){document.body.classList.add('ready');window.heroT0=performance.now()},450);
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -938,7 +867,7 @@ const mob=()=>innerWidth<900;
 const ST=()=>mob()?[
   [0,0,1,.06,0,0,'focus','fit'],[0,4.8,.3,.2,.9,0],[0,4.8,.3,.3,2.2,0],[0,4.8,.3,.1,3.4,0],[0,4.8,.3,.2,4.7,0],[0,0,.34,.35,5.9,1,'lensVis'],[0,-6,.3,0,6.6,0],[0,-6,.3,.2,7.4,0]
 ]:[
-  [0,0,1,.06,0,0,'focus','fit'],[2.7,-1,.6,.3,.6,0],[3.2,5.2,.3,.25,2.2,0],[3.7,2.3,.26,.15,3.3,0],[3.2,5.2,.3,.18,4.8,0],[0,0,.6,.38,5.95,1,'lensVis'],[0,-6.5,.4,.2,6.6,0],[0,-6.5,.3,.2,7.4,0]
+  [0,0,1,.06,0,0,'focus','fit'],[2.7,-1,.6,.3,.6,0],[7.5,-.5,.5,.25,2.2,0],[3.7,2.3,.26,.15,3.3,0],[7.5,0,.5,.18,4.8,0],[0,0,.6,.38,5.95,1,'lensVis'],[0,-6.5,.4,.2,6.6,0],[0,-6.5,.3,.2,7.4,0]
 ];
 const chs=[...document.querySelectorAll('.ch')];
 let st=[0,0,.9,0,0,0],mx=0,my=0,tint=new THREE.Color(0xdff0e6);
