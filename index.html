@@ -259,7 +259,7 @@ body.ready .focus .blurry{opacity:.42}
 .vrow a:hover{color:var(--gold)}
 .map{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:460px;background:#0a1f16}
 #lmap{position:absolute;inset:0;background:#0a1f16}
-#lmap .leaflet-tile-pane{filter:sepia(.35) hue-rotate(95deg) saturate(.9) brightness(1.05) contrast(1.05)}
+#lmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.95) saturate(.5) sepia(.35) hue-rotate(80deg)}
 .map-btn{position:absolute;right:14px;top:14px;z-index:500;display:flex;align-items:center;gap:8px;background:rgba(6,22,15,.88);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--cream);padding:11px 16px;border-radius:999px;font-size:14px;font-weight:500}
 .map-btn svg{color:var(--gold)}
 .map-btn:hover{border-color:var(--gold)}
@@ -721,14 +721,14 @@ syncWA();
 (function(){
   var wrap=document.getElementById('mapWrap');
   if(window.claude){wrap.classList.add('nomap');return}
-  var LAT=28.5597,LNG=77.2069;
+  var LAT=28.5555,LNG=77.2029;  // G-52 Green Park Main Market (F/G block, from Delhi govt survey point)
   var css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
   var js=document.createElement('script');js.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
   js.onerror=function(){wrap.classList.add('nomap')};
   js.onload=function(){
     var m=L.map('lmap',{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView([LAT,LNG],15);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
     L.marker([LAT,LNG],{icon:L.divIcon({className:'',html:'<div class="lx-pin"><img src="assets/laxmi-badge.png" alt=""><i></i><b>Laxmi Opticians</b></div>',iconSize:[0,0]}),keyboard:false}).addTo(m);
     new IntersectionObserver(function(es){if(es[0].isIntersecting)m.invalidateSize()}).observe(wrap);
   };
